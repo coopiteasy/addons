@@ -11,7 +11,7 @@
     "author": "Coop IT Easy SC",
     "maintainers": ["mihien"],
     "license": "AGPL-3",
-    "depends": ["partner_social_service", "social_service_portal", "website"],
+    "depends": ["accompagner_custom", "social_service_portal", "website"],
     "data": [
         "data/ir_model_data.xml",
     ],
