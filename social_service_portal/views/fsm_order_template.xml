@@ -11,6 +11,7 @@
         <xpath expr="//tr[hasclass('active')]/th[4]" position="after">
             <th>Beneficiary</th>
             <th>Assigned To</th>
+            <th>Scheduled Start</th>
         </xpath>
         <xpath
             expr="//t[@t-out='fsm_order.sudo().location_id.display_name']/.."
@@ -27,6 +28,49 @@
             <td>
                 <t t-out="fsm_order.sudo().person_id.display_name" />
             </td>
+            <td>
+                <span
+                    t-field="fsm_order.sudo().scheduled_date_start"
+                    t-options='{"widget": "datetime"}'
+                />
+            </td>
+        </xpath>
+    </template>
+
+    <template
+        id="portal_fieldservice_order_page"
+        name="Order Page: social service"
+        inherit_id="fieldservice_portal.portal_fieldservice_order_page"
+    >
+        <xpath expr="//div[hasclass('card-body')]/div/div/div" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/div/div/div" position="after">
+            <div class="col-md-6">
+                <strong>Location:</strong>
+                <span t-field="fsm_order.location_id" />
+                <br />
+                <address
+                    t-field="fsm_order.sudo().location_id.partner_id"
+                    t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'
+                />
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/div/div/div[2]" position="inside">
+            <strong>Scheduled start:</strong>
+            <span
+                t-field="fsm_order.sudo().scheduled_date_start"
+                t-options='{"widget": "datetime"}'
+            />
+            <br />
+            <strong>Duration:</strong>
+            <t t-out="fsm_order.scheduled_duration" />
+            <br />
+            <strong>Required Skills:</strong>
+            <t t-foreach="fsm_order.sudo().skill_ids" t-as="skill">
+                <span class="badge text-bg-secondary me-1" t-field="skill.name" />
+            </t>
+            <br />
         </xpath>
     </template>
 </odoo>
