@@ -13,7 +13,7 @@
     "license": "AGPL-3",
     "depends": [
         "fieldservice_portal",
-        "partner_social_service",
+        "accompagner_custom",
     ],
     "data": [
         "data/fsm_stage.xml",
