@@ -65,6 +65,7 @@
             <br />
             <strong>Duration:</strong>
             <t t-out="fsm_order.scheduled_duration" />
+            <span>h</span>
             <br />
             <strong>Required Skills:</strong>
             <t t-foreach="fsm_order.sudo().skill_ids" t-as="skill">
