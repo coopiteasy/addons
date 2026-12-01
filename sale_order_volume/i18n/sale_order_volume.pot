@@ -91,6 +91,15 @@ msgstr ""
 
 #. module: sale_order_volume
 #: model_terms:ir.ui.view,arch_db:sale_order_volume.cart_volume
+msgid "kg)"
+msgstr ""
+
+#. module: sale_order_volume
 #: model_terms:ir.ui.view,arch_db:sale_order_volume.report_saleorder_document
 msgid "m³)"
+msgstr ""
+
+#. module: sale_order_volume
+#: model_terms:ir.ui.view,arch_db:sale_order_volume.cart_volume
+msgid "m³,"
 msgstr ""
