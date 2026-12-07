@@ -14,7 +14,6 @@ LOCATION_ADDRESS = (
     "location_street2",
     "location_zip",
     "location_city",
-    "location_country_id",
 )
 
 REQUIRED_LOCATION_FIELDS = (
@@ -22,7 +21,6 @@ REQUIRED_LOCATION_FIELDS = (
     "location_street",
     "location_zip",
     "location_city",
-    "location_country_id",
 )
 
 
@@ -31,7 +29,6 @@ class WebsiteForm(form.WebsiteForm):
     def get_form_data(self):
         form_data = {}
 
-        partner = request.env.user.partner_id
         form_data["beneficiaries"] = [
             {"id": b.id, "display_name": b.display_name}
             for b in self._get_same_company_beneficiaries()
@@ -41,18 +38,6 @@ class WebsiteForm(form.WebsiteForm):
         form_data["order_types"] = [
             {"id": t["id"], "display_name": t["display_name"]} for t in types
         ]
-
-        countries = request.env["res.country"].sudo().search_read([], ["display_name"])
-        form_data["countries"] = [
-            {"id": c["id"], "display_name": c["display_name"]} for c in countries
-        ]
-
-        default_country = partner.country_id or request.env.ref(
-            "base.be", raise_if_not_found=False
-        )
-        form_data["default_country_id"] = (
-            default_country.id if default_country else False
-        )
 
         return form_data
 
@@ -88,12 +73,6 @@ class WebsiteForm(form.WebsiteForm):
                 values.pop(key, None)
         return super().extract_data(model, values)
 
-    def _to_many2one(self, value):
-        try:
-            return int(value)
-        except (TypeError, ValueError):
-            return False
-
     def insert_record(self, request, model, values, custom, meta=None):
         if model.sudo().model != "fsm.order":
             return super().insert_record(request, model, values, custom, meta=meta)
@@ -104,7 +83,7 @@ class WebsiteForm(form.WebsiteForm):
             "street2": params.get("location_street2"),
             "zip": params.get("location_zip"),
             "city": params.get("location_city"),
-            "country_id": self._to_many2one(params.get("location_country_id")),
+            "country_id": request.env.ref("base.be").id,
         }
         location_id = (
             request.env["fsm.location"]

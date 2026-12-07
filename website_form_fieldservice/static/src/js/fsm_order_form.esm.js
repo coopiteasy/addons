@@ -25,11 +25,6 @@ publicWidget.registry.WebsiteFormFieldservice = publicWidget.Widget.extend({
             data.order_types,
             _t("Select a type...")
         );
-        const countrySelect = this._getSelect("location_country_id");
-        this._populateSelect(countrySelect, data.countries, _t("Select a country..."));
-        if (countrySelect && data.default_country_id) {
-            countrySelect.value = data.default_country_id;
-        }
     },
 
     _getSelect(name) {

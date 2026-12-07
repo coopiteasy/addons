@@ -46,15 +46,6 @@ FormEditorRegistry.add("create_fsm_order", {
             string: _t("City"),
         },
         {
-            name: "location_country_id",
-            type: "many2one",
-            custom: true,
-            required: true,
-            relation: "res.country",
-            records: [],
-            string: _t("Country"),
-        },
-        {
             name: "scheduled_date_start",
             type: "datetime",
             string: _t("Scheduled Date Start"),
